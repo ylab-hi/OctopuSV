@@ -366,6 +366,17 @@ octopusv merge \
 
 Sample mode keeps one fixed output column per biological sample.
 
+> [!NOTE]
+> In a two-level workflow (caller-mode merging per sample, followed by sample-mode
+> merging across samples), SV records that remain separate at the sample level
+> may be grouped into a single event at the cohort level. All contributing caller
+> evidence is used to determine the sample genotype. As a result, per-sample
+> event counts and genotype distributions may change after cohort merging.
+>
+> Because matching is threshold-based, grouping can also depend on which samples
+> are merged together. When adding samples to a cohort, we recommend re-merging
+> all per-sample SVCF files together.
+
 ### Merge controls
 
 By default, OctopuSV uses breakpoint distance thresholds based on SV type and size.
